@@ -197,13 +197,24 @@ pub fn generate(root string, compiler string, check bool) ! {
 	defer { os.rmdir_all(directory) or {} }
 	file := os.join_path(directory, 'glfw_generated.v')
 	os.write_file(file, surface.source()!)!
-	format := os.exec([compiler, 'fmt', '-w', file])
+	mut format_args := [compiler, 'fmt', '-w', file]
+	snapshot := os.join_path(directory, 'committed.v')
+	if check {
+		// Supported compilers can format the same API differently. Compare both
+		// sources with this compiler, retaining checks for actual binding changes.
+		os.write_file(snapshot, surface.previous)!
+		format_args << snapshot
+	}
+	format := os.exec(format_args)
 	if format.exit_code != 0 {
 		return error('could not format generated bindings: ${format.output}')
 	}
 	result := os.read_file(file)!
 	if check {
-		if result != surface.previous.replace('\r\n', '\n') {
+		// Vfmt preserves some existing blank lines, even after reformatting.
+		generated_lines := result.split_into_lines().filter(it.trim_space() != '')
+		committed_lines := os.read_file(snapshot)!.split_into_lines().filter(it.trim_space() != '')
+		if generated_lines != committed_lines {
 			return error('glfw_generated.v is stale. Run v run tools/generate.vsh')
 		}
 		println('GLFW generated binding is current')
