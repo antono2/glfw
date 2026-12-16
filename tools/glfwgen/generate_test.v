@@ -1,3 +1,5 @@
+// Verify generator freshness checks tolerate formatter layout and line-ending
+// differences while still rejecting changes to generated wrapper behavior.
 module glfwgen
 
 import os
