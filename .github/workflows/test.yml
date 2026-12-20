@@ -97,7 +97,7 @@ jobs:
       - name: Configure MSVC x64
         uses: antono2/vulkan/.github/actions/setup-msvc@23ec75dc6015776f3012880148ca90e66f63010a
       - name: Qualify the current V toolchain with MSVC and spaced native paths
-        uses: antono2/vulkan/.github/actions/setup-v@1667d906b059ecc951f01c7cb20601d6b2b02b54
+        uses: antono2/vulkan/.github/actions/setup-v@a3a496fb59dfe9cc7a620883fe84ef2af8251fdc
       - name: Test with the Microsoft C compiler
         working-directory: modules/antono2/glfw
         run: v run tools/platform_ci.vsh platform-checks
