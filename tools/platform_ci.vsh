@@ -65,7 +65,7 @@ fn window_startup() ! {
 
 fn build_master() ! {
 	directory := os.abs_path(os.join_path('toolchain', 'v'))
-	checked(['make', '-C', directory, 'local=1', 'VEXE=./v'])!
+	checked(['make', '-C', directory, 'VEXE=./v'])!
 	mut file := os.open_append(env_required('GITHUB_PATH')!)!
 	defer { file.close() }
 	file.writeln(directory)!
