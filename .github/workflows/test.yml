@@ -156,12 +156,12 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
           repository: antono2/vulkan
-          ref: master
+          ref: c5ebb0e4edb70f251f2199af7bf9d32aa85d756f
           path: modules/antono2/vulkan
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
           repository: vlang/v
-          ref: master
+          ref: 27d6a10ef53c87e989bec542bfd0d2049ea29a79
           path: toolchain/v
       - name: Build current V master
         run: v run modules/antono2/glfw/tools/platform_ci.vsh build-master
