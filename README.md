@@ -7,6 +7,9 @@ callback signatures and data structures in the pinned GLFW `glfw3.h`. The
 platform-specific native functions in `glfw3native.h` are provided as optional
 submodules under `native/`. The existing Vulkan-oriented API names remain
 available.
+To try the binding, follow [setup](#requirements-and-setup) and run the
+[headless example](#raw-and-convenience-apis). To open a GPU-backed window,
+use the [GLFW/Vulkan example](https://github.com/antono2/v_imgui_examples/tree/master/examples/glfw_vulkan).
 
 ## Requirements and setup
 
