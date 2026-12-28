@@ -1,6 +1,5 @@
-module glfw
-
 // Convenience functions return owned V data where GLFW returns borrowed memory.
+module glfw
 
 // Initialization remains caller-owned: terminate on successful completion.
 // Preserve GLFW's error before another GLFW call can replace its description.
